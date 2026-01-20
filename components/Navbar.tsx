@@ -33,20 +33,22 @@ export default function Navbar() {
             }`}
         >
             <div className="max-w-7xl mx-auto px-4 flex items-center justify-between">
-                {/* Logo */}
+                {/* Logo with Frame */}
                 <motion.a
                     href="#home"
                     className="flex items-center gap-3"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                 >
-                    <Image
-                        src="/images/muke-logo.png"
-                        alt="Muke"
-                        width={50}
-                        height={50}
-                        className="rounded-full"
-                    />
+                    <div className="logo-frame" style={{ padding: '3px', border: '3px solid #d4a853' }}>
+                        <Image
+                            src="/images/muke-logo.png"
+                            alt="Muke"
+                            width={40}
+                            height={40}
+                            className="rounded-full"
+                        />
+                    </div>
                     <span className="muke-title text-2xl">MUKE</span>
                 </motion.a>
 
@@ -73,7 +75,7 @@ export default function Navbar() {
                     onClick={() => setMenuOpen(!menuOpen)}
                     whileTap={{ scale: 0.9 }}
                 >
-                    {menuOpen ? '✕' : '☰'}
+                    {menuOpen ? 'X' : '='}
                 </motion.button>
             </div>
 

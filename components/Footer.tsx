@@ -6,31 +6,6 @@ import Image from 'next/image';
 export default function Footer() {
     return (
         <footer className="relative py-16 px-4 border-t border-muke-brown/30">
-            {/* Background Decoration */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                {[...Array(5)].map((_, i) => (
-                    <motion.div
-                        key={i}
-                        className="absolute text-4xl opacity-10"
-                        animate={{
-                            y: [0, -20, 0],
-                            rotate: [0, 360],
-                        }}
-                        transition={{
-                            duration: 5 + i,
-                            repeat: Infinity,
-                            delay: i * 0.5,
-                        }}
-                        style={{
-                            left: `${20 + i * 15}%`,
-                            top: `${30 + (i % 2) * 30}%`,
-                        }}
-                    >
-                        🍌
-                    </motion.div>
-                ))}
-            </div>
-
             <div className="max-w-6xl mx-auto relative z-10">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
                     {/* Brand */}
@@ -39,19 +14,21 @@ export default function Footer() {
                             className="flex items-center gap-3 justify-center md:justify-start mb-4"
                             whileHover={{ scale: 1.05 }}
                         >
-                            <Image
-                                src="/images/muke-logo.png"
-                                alt="Muke"
-                                width={60}
-                                height={60}
-                                className="rounded-full"
-                            />
+                            <div className="logo-frame" style={{ padding: '3px', border: '3px solid #d4a853' }}>
+                                <Image
+                                    src="/images/muke-logo.png"
+                                    alt="Muke"
+                                    width={50}
+                                    height={50}
+                                    className="rounded-full"
+                                />
+                            </div>
                             <span className="muke-title text-3xl">MUKE</span>
                         </motion.div>
                         <p className="text-muke-tan">
                             The most legendary monkey on the internet.
                             <br />
-                            OOH OOH AH AH! 🍌
+                            OOH OOH AH AH!
                         </p>
                     </div>
 
@@ -76,10 +53,10 @@ export default function Footer() {
                     <div className="text-center md:text-right">
                         <h3 className="muke-title text-xl mb-4 text-muke-gold">Muke Facts</h3>
                         <div className="space-y-2 text-muke-tan">
-                            <p>🍌 Favorite food: Bananas (duh)</p>
-                            <p>🎵 Favorite song: Monkey Business</p>
-                            <p>💪 Superpower: Chaos creation</p>
-                            <p>🏠 Home: The Digital Jungle</p>
+                            <p>Favorite food: Bananas</p>
+                            <p>Favorite song: Monkey Business</p>
+                            <p>Superpower: Chaos creation</p>
+                            <p>Home: The Digital Jungle</p>
                         </div>
                     </div>
                 </div>
@@ -88,7 +65,7 @@ export default function Footer() {
                 <div className="border-t border-muke-brown/30 pt-8">
                     <div className="flex flex-col md:flex-row items-center justify-between gap-4">
                         <p className="text-muke-tan/60 text-sm">
-                            © {new Date().getFullYear()} MUKE. All rights reserved. Made with 🍌 and chaos.
+                            {new Date().getFullYear()} MUKE. All rights reserved. Made with chaos.
                         </p>
 
                         {/* Fun Message */}
@@ -97,7 +74,7 @@ export default function Footer() {
                             animate={{ scale: [1, 1.05, 1] }}
                             transition={{ duration: 2, repeat: Infinity }}
                         >
-                            Be a Muke. Embrace the chaos. 🐵
+                            Be a Muke. Embrace the chaos.
                         </motion.p>
                     </div>
                 </div>

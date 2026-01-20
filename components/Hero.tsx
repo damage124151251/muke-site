@@ -21,63 +21,12 @@ export default function Hero() {
             ref={ref}
             className="relative min-h-screen flex items-center justify-center overflow-hidden"
         >
-            {/* Animated Background Elements */}
-            <div className="absolute inset-0 pointer-events-none">
-                {/* Floating Bananas */}
-                {[...Array(15)].map((_, i) => (
-                    <motion.div
-                        key={`banana-${i}`}
-                        className="absolute text-4xl md:text-6xl"
-                        initial={{ opacity: 0 }}
-                        animate={{
-                            opacity: [0.2, 0.5, 0.2],
-                            y: [0, -50, 0],
-                            rotate: [0, 360],
-                            x: [0, Math.sin(i) * 30, 0],
-                        }}
-                        transition={{
-                            duration: 5 + i,
-                            repeat: Infinity,
-                            delay: i * 0.3,
-                        }}
-                        style={{
-                            left: `${Math.random() * 100}%`,
-                            top: `${Math.random() * 100}%`,
-                        }}
-                    >
-                        🍌
-                    </motion.div>
-                ))}
-
-                {/* Floating Leaves */}
-                {[...Array(10)].map((_, i) => (
-                    <motion.div
-                        key={`leaf-${i}`}
-                        className="floating-leaf"
-                        animate={{
-                            y: [0, -100, 0],
-                            x: [0, Math.cos(i) * 50, 0],
-                            rotate: [0, 180, 360],
-                        }}
-                        transition={{
-                            duration: 8 + i * 2,
-                            repeat: Infinity,
-                            delay: i * 0.5,
-                        }}
-                        style={{
-                            left: `${5 + i * 10}%`,
-                            top: `${Math.random() * 80}%`,
-                        }}
-                    />
-                ))}
-            </div>
-
             {/* Main Content */}
             <motion.div
                 style={{ y, opacity, scale }}
                 className="relative z-10 text-center px-4"
             >
-                {/* Muke Image */}
+                {/* Muke Image with Frame */}
                 <motion.div
                     initial={{ scale: 0, rotate: -180 }}
                     animate={{ scale: 1, rotate: 0 }}
@@ -92,20 +41,20 @@ export default function Hero() {
                     <motion.div
                         animate={{
                             y: [0, -20, 0],
-                            rotate: [-3, 3, -3],
                         }}
                         transition={{
                             duration: 3,
                             repeat: Infinity,
                             ease: "easeInOut"
                         }}
+                        className="logo-frame"
                     >
                         <Image
                             src="/images/muke-logo.png"
                             alt="Muke"
-                            width={300}
-                            height={300}
-                            className="drop-shadow-2xl"
+                            width={280}
+                            height={280}
+                            className="drop-shadow-2xl rounded-full"
                             priority
                         />
                     </motion.div>
@@ -159,16 +108,16 @@ export default function Hero() {
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                     >
-                        🍌 Meet Muke
+                        Meet Muke
                     </motion.a>
                     <motion.a
                         href="#customize"
-                        className="banana-btn bg-gradient-to-r from-muke-brown to-muke-jungle"
+                        className="banana-btn"
                         style={{ background: 'linear-gradient(135deg, #6B5344 0%, #2d4a3e 100%)' }}
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                     >
-                        🎨 Customize
+                        Customize
                     </motion.a>
                 </motion.div>
             </motion.div>
@@ -183,9 +132,9 @@ export default function Hero() {
                 <motion.div
                     animate={{ y: [0, 10, 0] }}
                     transition={{ duration: 1.5, repeat: Infinity }}
-                    className="text-muke-gold text-4xl"
+                    className="text-muke-gold text-2xl font-bold"
                 >
-                    ⬇️
+                    Scroll Down
                 </motion.div>
             </motion.div>
         </section>

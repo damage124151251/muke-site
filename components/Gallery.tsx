@@ -30,7 +30,7 @@ export default function Gallery() {
                 className="text-center mb-16"
             >
                 <h2 className="muke-title text-5xl md:text-7xl mb-4">
-                    🖼️ Muke Gallery
+                    Muke Gallery
                 </h2>
                 <p className="muke-subtitle text-xl md:text-2xl max-w-2xl mx-auto">
                     Every pose. Every emotion. Pure Muke energy.
@@ -95,18 +95,20 @@ export default function Gallery() {
                                 onClick={() => setSelectedImage(null)}
                                 className="absolute -top-12 right-0 text-white text-4xl hover:text-muke-gold transition-colors"
                             >
-                                ✕
+                                X
                             </button>
 
                             {/* Image */}
                             <div className="glass p-8">
-                                <Image
-                                    src={galleryImages[selectedImage].src}
-                                    alt={galleryImages[selectedImage].title}
-                                    width={800}
-                                    height={800}
-                                    className="w-full h-auto rounded-2xl"
-                                />
+                                <div className="logo-frame mx-auto" style={{ width: 'fit-content' }}>
+                                    <Image
+                                        src={galleryImages[selectedImage].src}
+                                        alt={galleryImages[selectedImage].title}
+                                        width={600}
+                                        height={600}
+                                        className="w-full h-auto rounded-2xl"
+                                    />
+                                </div>
                                 <div className="mt-4 text-center">
                                     <h3 className="muke-title text-3xl">
                                         {galleryImages[selectedImage].title}
@@ -128,7 +130,7 @@ export default function Gallery() {
                                     }}
                                     className="banana-btn"
                                 >
-                                    ← Prev
+                                    Prev
                                 </motion.button>
                                 <motion.button
                                     whileHover={{ scale: 1.1 }}
@@ -139,7 +141,7 @@ export default function Gallery() {
                                     }}
                                     className="banana-btn"
                                 >
-                                    Next →
+                                    Next
                                 </motion.button>
                             </div>
                         </motion.div>
@@ -156,17 +158,16 @@ export default function Gallery() {
                 className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto"
             >
                 {[
-                    { label: 'Total Poses', value: '9+', emoji: '📸' },
-                    { label: 'Bananas Eaten', value: '∞', emoji: '🍌' },
-                    { label: 'Chaos Level', value: '100%', emoji: '🔥' },
-                    { label: 'Vibes', value: 'Immaculate', emoji: '✨' },
+                    { label: 'Total Poses', value: '9+' },
+                    { label: 'Bananas Eaten', value: 'Infinite' },
+                    { label: 'Chaos Level', value: '100%' },
+                    { label: 'Vibes', value: 'Immaculate' },
                 ].map((stat, index) => (
                     <motion.div
                         key={index}
                         className="glass p-6 text-center"
                         whileHover={{ scale: 1.05, rotate: 2 }}
                     >
-                        <span className="text-4xl block mb-2">{stat.emoji}</span>
                         <p className="muke-title text-2xl text-muke-gold">{stat.value}</p>
                         <p className="text-muke-tan text-sm">{stat.label}</p>
                     </motion.div>

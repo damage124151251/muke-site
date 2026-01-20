@@ -1,47 +1,39 @@
 'use client';
 
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { useRef } from 'react';
 
 const storyChapters = [
     {
         title: "The Beginning",
         text: "Deep in the heart of the digital jungle, a legendary monkey was born. His name? MUKE. From day one, he was different - louder, funnier, and way more chaotic than any other monkey.",
         image: "/images/muke-thinking.png",
-        emoji: "🌴"
     },
     {
         title: "The Discovery",
         text: "One day, Muke discovered the ancient art of showing teeth. Not just any teeth - the most magnificent, intimidating, hilarious teeth the jungle had ever seen. It became his signature move.",
         image: "/images/muke-logo.png",
-        emoji: "😬"
     },
     {
         title: "The Dance",
         text: "Muke's energy was uncontainable. He developed the legendary 'Muke Dance' - a chaotic mix of arm waving, jumping, and pure monkey madness that spread across the entire jungle.",
         image: "/images/muke-dancing.png",
-        emoji: "💃"
     },
     {
         title: "The Squad",
         text: "Word of Muke spread far and wide. Soon, other monkeys joined his crew. Together, they formed the most elite, banana-loving squad in all the land.",
         image: "/images/muke-trio.png",
-        emoji: "🐒"
     },
     {
         title: "The Legend",
         text: "Now, Muke's legend lives on. Every time someone eats a banana, waves their arms wildly, or makes monkey noises at 3 AM - that's the spirit of Muke living on.",
         image: "/images/muke-waving.png",
-        emoji: "👑"
     }
 ];
 
 export default function Story() {
-    const containerRef = useRef(null);
-
     return (
-        <section id="story" className="py-20 px-4 relative" ref={containerRef}>
+        <section id="story" className="py-20 px-4 relative">
             {/* Section Title */}
             <motion.div
                 initial={{ opacity: 0, y: 50 }}
@@ -51,7 +43,7 @@ export default function Story() {
                 className="text-center mb-16"
             >
                 <h2 className="muke-title text-5xl md:text-7xl mb-4">
-                    📜 The Legend of Muke
+                    The Legend of Muke
                 </h2>
                 <p className="muke-subtitle text-xl md:text-2xl max-w-2xl mx-auto">
                     Every legend has a beginning. This is Muke's story...
@@ -78,25 +70,15 @@ export default function Story() {
                             transition={{ type: "spring", stiffness: 300 }}
                         >
                             <div className="relative">
-                                <Image
-                                    src={chapter.image}
-                                    alt={chapter.title}
-                                    width={400}
-                                    height={400}
-                                    className="rounded-3xl shadow-2xl mx-auto"
-                                />
-                                {/* Glow */}
-                                <motion.div
-                                    className="absolute inset-0 rounded-3xl -z-10"
-                                    animate={{
-                                        boxShadow: [
-                                            '0 0 20px rgba(212, 168, 83, 0.2)',
-                                            '0 0 40px rgba(212, 168, 83, 0.4)',
-                                            '0 0 20px rgba(212, 168, 83, 0.2)',
-                                        ],
-                                    }}
-                                    transition={{ duration: 3, repeat: Infinity }}
-                                />
+                                <div className="logo-frame mx-auto" style={{ width: 'fit-content' }}>
+                                    <Image
+                                        src={chapter.image}
+                                        alt={chapter.title}
+                                        width={350}
+                                        height={350}
+                                        className="rounded-3xl shadow-2xl"
+                                    />
+                                </div>
                             </div>
 
                             {/* Chapter Number */}
@@ -115,7 +97,6 @@ export default function Story() {
                             whileHover={{ scale: 1.02 }}
                         >
                             <div className="relative z-10">
-                                <span className="text-5xl mb-4 block">{chapter.emoji}</span>
                                 <h3 className="muke-title text-3xl md:text-4xl mb-4">
                                     {chapter.title}
                                 </h3>

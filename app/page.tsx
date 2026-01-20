@@ -69,40 +69,14 @@ export default function Home() {
                         {/* Story Section */}
                         <Story />
 
-                        {/* Wave Divider */}
-                        <div className="relative h-24">
-                            <motion.div
-                                className="absolute inset-0 flex justify-center items-center"
-                                animate={{ y: [0, -10, 0] }}
-                                transition={{ duration: 2, repeat: Infinity }}
-                            >
-                                <span className="text-6xl">🍌</span>
-                            </motion.div>
-                        </div>
+                        {/* Simple Divider */}
+                        <div className="relative h-16" />
 
                         {/* Gallery Section */}
                         <Gallery />
 
-                        {/* Monkey Divider */}
-                        <div className="relative h-32 flex items-center justify-center gap-4">
-                            {['🐵', '🙈', '🙉', '🙊', '🐵'].map((emoji, i) => (
-                                <motion.span
-                                    key={i}
-                                    className="text-4xl md:text-6xl"
-                                    animate={{
-                                        y: [0, -20, 0],
-                                        rotate: [-10, 10, -10],
-                                    }}
-                                    transition={{
-                                        duration: 1.5,
-                                        repeat: Infinity,
-                                        delay: i * 0.2,
-                                    }}
-                                >
-                                    {emoji}
-                                </motion.span>
-                            ))}
-                        </div>
+                        {/* Simple Divider */}
+                        <div className="relative h-16" />
 
                         {/* Customizer Section */}
                         <Customizer />
@@ -120,7 +94,7 @@ export default function Home() {
                                     animate={{ scale: [1, 1.02, 1] }}
                                     transition={{ duration: 2, repeat: Infinity }}
                                 >
-                                    🍌 Join the Muke Movement 🍌
+                                    Join the Muke Movement
                                 </motion.h2>
                                 <p className="text-muke-tan text-xl mb-8">
                                     Embrace the chaos. Be a Muke. Spread the joy.
@@ -133,7 +107,7 @@ export default function Home() {
                                     whileHover={{ scale: 1.1 }}
                                     whileTap={{ scale: 0.95 }}
                                 >
-                                    🐵 Back to Top
+                                    Back to Top
                                 </motion.a>
                             </div>
                         </motion.section>

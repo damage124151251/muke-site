@@ -2,24 +2,24 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 
 const accessories = {
     hats: [
-        { id: 'none', name: 'None', emoji: '❌' },
+        { id: 'none', name: 'None', emoji: '' },
         { id: 'crown', name: 'Crown', emoji: '👑', style: { top: '-15%', left: '50%', transform: 'translateX(-50%)', fontSize: '80px' } },
         { id: 'cap', name: 'Cap', emoji: '🧢', style: { top: '-10%', left: '50%', transform: 'translateX(-50%) rotate(-15deg)', fontSize: '70px' } },
         { id: 'tophat', name: 'Top Hat', emoji: '🎩', style: { top: '-18%', left: '50%', transform: 'translateX(-50%)', fontSize: '75px' } },
         { id: 'party', name: 'Party Hat', emoji: '🎉', style: { top: '-12%', left: '55%', transform: 'translateX(-50%) rotate(15deg)', fontSize: '65px' } },
     ],
     glasses: [
-        { id: 'none', name: 'None', emoji: '❌' },
+        { id: 'none', name: 'None', emoji: '' },
         { id: 'cool', name: 'Cool', emoji: '😎', style: { top: '22%', left: '50%', transform: 'translateX(-50%)', fontSize: '60px' } },
         { id: 'nerd', name: 'Nerd', emoji: '🤓', style: { top: '22%', left: '50%', transform: 'translateX(-50%)', fontSize: '60px' } },
         { id: 'star', name: 'Star', emoji: '🤩', style: { top: '22%', left: '50%', transform: 'translateX(-50%)', fontSize: '60px' } },
     ],
     items: [
-        { id: 'none', name: 'None', emoji: '❌' },
+        { id: 'none', name: 'None', emoji: '' },
         { id: 'banana', name: 'Banana', emoji: '🍌', style: { top: '60%', left: '80%', fontSize: '60px', transform: 'rotate(30deg)' } },
         { id: 'sword', name: 'Sword', emoji: '⚔️', style: { top: '50%', left: '85%', fontSize: '55px', transform: 'rotate(-30deg)' } },
         { id: 'mic', name: 'Microphone', emoji: '🎤', style: { top: '55%', left: '82%', fontSize: '50px' } },
@@ -41,7 +41,6 @@ export default function Customizer() {
     const [selectedItem, setSelectedItem] = useState('none');
     const [selectedBg, setSelectedBg] = useState('jungle');
     const [isAnimating, setIsAnimating] = useState(true);
-    const canvasRef = useRef<HTMLDivElement>(null);
 
     const currentHat = accessories.hats.find(h => h.id === selectedHat);
     const currentGlasses = accessories.glasses.find(g => g.id === selectedGlasses);
@@ -78,7 +77,7 @@ export default function Customizer() {
                 className="text-center mb-16"
             >
                 <h2 className="muke-title text-5xl md:text-7xl mb-4">
-                    🎨 Customize Muke
+                    Customize Muke
                 </h2>
                 <p className="muke-subtitle text-xl md:text-2xl max-w-2xl mx-auto">
                     Make your own unique Muke! Add accessories and pick a vibe.
@@ -95,7 +94,6 @@ export default function Customizer() {
                     className="relative"
                 >
                     <div
-                        ref={canvasRef}
                         className="customizer-canvas aspect-square relative overflow-hidden"
                         style={{ background: currentBg?.gradient }}
                     >
@@ -189,7 +187,7 @@ export default function Customizer() {
                             onClick={randomize}
                             className="banana-btn"
                         >
-                            🎲 Random
+                            Random
                         </motion.button>
                         <motion.button
                             whileHover={{ scale: 1.05 }}
@@ -198,7 +196,7 @@ export default function Customizer() {
                             className="banana-btn"
                             style={{ background: 'linear-gradient(135deg, #6B5344 0%, #4a3a2e 100%)' }}
                         >
-                            🔄 Reset
+                            Reset
                         </motion.button>
                         <motion.button
                             whileHover={{ scale: 1.05 }}
@@ -207,7 +205,7 @@ export default function Customizer() {
                             className="banana-btn"
                             style={{ background: isAnimating ? 'linear-gradient(135deg, #e74c3c 0%, #c0392b 100%)' : 'linear-gradient(135deg, #2ecc71 0%, #27ae60 100%)' }}
                         >
-                            {isAnimating ? '⏸️ Pause' : '▶️ Play'}
+                            {isAnimating ? 'Pause' : 'Play'}
                         </motion.button>
                     </div>
                 </motion.div>
@@ -222,7 +220,7 @@ export default function Customizer() {
                 >
                     {/* Hats */}
                     <div className="glass p-6">
-                        <h3 className="muke-title text-2xl mb-4">🎩 Hats</h3>
+                        <h3 className="muke-title text-2xl mb-4">Hats</h3>
                         <div className="flex flex-wrap gap-2">
                             {accessories.hats.map((hat) => (
                                 <motion.button
@@ -232,7 +230,7 @@ export default function Customizer() {
                                     onClick={() => setSelectedHat(hat.id)}
                                     className={`accessory-btn ${selectedHat === hat.id ? 'active' : ''}`}
                                 >
-                                    <span className="text-2xl mr-2">{hat.emoji}</span>
+                                    {hat.emoji && <span className="text-2xl mr-2">{hat.emoji}</span>}
                                     {hat.name}
                                 </motion.button>
                             ))}
@@ -241,7 +239,7 @@ export default function Customizer() {
 
                     {/* Glasses */}
                     <div className="glass p-6">
-                        <h3 className="muke-title text-2xl mb-4">👓 Glasses</h3>
+                        <h3 className="muke-title text-2xl mb-4">Glasses</h3>
                         <div className="flex flex-wrap gap-2">
                             {accessories.glasses.map((glasses) => (
                                 <motion.button
@@ -251,7 +249,7 @@ export default function Customizer() {
                                     onClick={() => setSelectedGlasses(glasses.id)}
                                     className={`accessory-btn ${selectedGlasses === glasses.id ? 'active' : ''}`}
                                 >
-                                    <span className="text-2xl mr-2">{glasses.emoji}</span>
+                                    {glasses.emoji && <span className="text-2xl mr-2">{glasses.emoji}</span>}
                                     {glasses.name}
                                 </motion.button>
                             ))}
@@ -260,7 +258,7 @@ export default function Customizer() {
 
                     {/* Items */}
                     <div className="glass p-6">
-                        <h3 className="muke-title text-2xl mb-4">🎁 Items</h3>
+                        <h3 className="muke-title text-2xl mb-4">Items</h3>
                         <div className="flex flex-wrap gap-2">
                             {accessories.items.map((item) => (
                                 <motion.button
@@ -270,7 +268,7 @@ export default function Customizer() {
                                     onClick={() => setSelectedItem(item.id)}
                                     className={`accessory-btn ${selectedItem === item.id ? 'active' : ''}`}
                                 >
-                                    <span className="text-2xl mr-2">{item.emoji}</span>
+                                    {item.emoji && <span className="text-2xl mr-2">{item.emoji}</span>}
                                     {item.name}
                                 </motion.button>
                             ))}
@@ -279,7 +277,7 @@ export default function Customizer() {
 
                     {/* Backgrounds */}
                     <div className="glass p-6">
-                        <h3 className="muke-title text-2xl mb-4">🌈 Background</h3>
+                        <h3 className="muke-title text-2xl mb-4">Background</h3>
                         <div className="flex flex-wrap gap-2">
                             {accessories.backgrounds.map((bg) => (
                                 <motion.button
