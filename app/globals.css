@@ -1,0 +1,368 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --muke-brown: #6B5344;
+    --muke-tan: #E8C9A4;
+    --muke-dark: #1a1512;
+    --muke-jungle: #2d4a3e;
+    --muke-gold: #d4a853;
+    --muke-orange: #e67e22;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+html.lenis {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1512 0%, #2d4a3e 50%, #1a1512 100%);
+    background-attachment: fixed;
+    color: #f5f5f5;
+    font-family: 'Comic Neue', cursive;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Loading Screen */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1512 0%, #2d4a3e 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loading-muke {
+    animation: bounce 1s ease-in-out infinite, wiggle 0.5s ease-in-out infinite;
+}
+
+.loading-text {
+    font-family: 'Bangers', cursive;
+    font-size: 3rem;
+    color: var(--muke-gold);
+    text-shadow: 3px 3px 0 var(--muke-brown), 6px 6px 0 rgba(0,0,0,0.3);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.loading-bar {
+    width: 200px;
+    height: 10px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.loading-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--muke-gold), var(--muke-orange));
+    border-radius: 10px;
+    animation: loading 2s ease-in-out;
+}
+
+@keyframes loading {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-10px) rotate(2deg); }
+    75% { transform: translateY(-5px) rotate(-2deg); }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-100px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(100px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+@keyframes rainbow {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
+/* Jungle Background Pattern */
+.jungle-bg {
+    background-image:
+        radial-gradient(circle at 20% 80%, rgba(45, 74, 62, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(107, 83, 68, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(212, 168, 83, 0.1) 0%, transparent 50%);
+}
+
+/* Glass Effect */
+.glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+}
+
+.glass-dark {
+    background: rgba(26, 21, 18, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(107, 83, 68, 0.3);
+    border-radius: 20px;
+}
+
+/* Glow Effects */
+.glow-gold {
+    box-shadow: 0 0 20px rgba(212, 168, 83, 0.5), 0 0 40px rgba(212, 168, 83, 0.3);
+}
+
+.glow-text {
+    text-shadow: 0 0 10px rgba(212, 168, 83, 0.8), 0 0 20px rgba(212, 168, 83, 0.5);
+}
+
+/* Title Styles */
+.muke-title {
+    font-family: 'Bangers', cursive;
+    color: var(--muke-gold);
+    text-shadow: 4px 4px 0 var(--muke-brown), 8px 8px 0 rgba(0,0,0,0.3);
+    letter-spacing: 4px;
+}
+
+.muke-subtitle {
+    font-family: 'Comic Neue', cursive;
+    color: var(--muke-tan);
+}
+
+/* Banana Button */
+.banana-btn {
+    background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
+    color: #1a1512;
+    font-family: 'Bangers', cursive;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    padding: 15px 40px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(241, 196, 15, 0.4);
+}
+
+.banana-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 30px rgba(241, 196, 15, 0.6);
+}
+
+.banana-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Gallery Grid */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05) rotate(1deg);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Customizer */
+.customizer-canvas {
+    background: linear-gradient(135deg, #87CEEB 0%, #98FB98 50%, #DEB887 100%);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.accessory-btn {
+    padding: 10px 20px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.3);
+    color: white;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.accessory-btn:hover {
+    background: rgba(255,255,255,0.3);
+    transform: scale(1.05);
+}
+
+.accessory-btn.active {
+    background: var(--muke-gold);
+    color: var(--muke-dark);
+    border-color: var(--muke-gold);
+}
+
+/* Parallax Layers */
+.parallax-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.parallax-bg {
+    position: absolute;
+    top: -20%;
+    left: -10%;
+    width: 120%;
+    height: 140%;
+    pointer-events: none;
+}
+
+/* Floating Elements */
+.floating-banana {
+    position: absolute;
+    font-size: 2rem;
+    animation: float 4s ease-in-out infinite;
+    opacity: 0.6;
+}
+
+.floating-leaf {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+    border-radius: 0 50% 50% 50%;
+    animation: float 5s ease-in-out infinite;
+    opacity: 0.3;
+}
+
+/* Story Section */
+.story-card {
+    background: linear-gradient(135deg, rgba(45, 74, 62, 0.8) 0%, rgba(26, 21, 18, 0.9) 100%);
+    border: 2px solid rgba(212, 168, 83, 0.3);
+    border-radius: 30px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.story-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(212, 168, 83, 0.1) 0%, transparent 50%);
+    animation: spin 20s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--muke-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--muke-brown);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--muke-gold);
+}
+
+/* Selection */
+::selection {
+    background: var(--muke-gold);
+    color: var(--muke-dark);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .muke-title {
+        font-size: 2.5rem !important;
+    }
+
+    .loading-text {
+        font-size: 2rem;
+    }
+
+    .story-card {
+        padding: 20px;
+    }
+}
